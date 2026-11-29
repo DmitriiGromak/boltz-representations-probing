@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boltz-pairformer-probing"
+version = "0.1.0"
+description = "Representation probing and perturbation experiments for Boltz-2"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+
+[project.optional-dependencies]
+lint = ["ruff"]
+
+[tool.setuptools.packages.find]
+include = ["boltz_probing", "boltz_probing.*"]
+
+[tool.ruff]
+src = ["."]
+target-version = "py311"
+extend-exclude = ["boltz", "scripts"]
+
+[tool.ruff.lint]
+select = ["I"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["boltz"]
